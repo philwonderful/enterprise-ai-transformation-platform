@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enterprise AI Transformation Platform</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f5;color:#163042;font:15px/1.65 system-ui,sans-serif;margin:0}
+header{background:#0d2737;color:white}main,.wrap{max-width:1180px;margin:auto;padding:24px}
+.row,.wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header a{color:#93ead8}a{color:#096861}b{font-size:17px}h1,h2,p{margin:6px 0 12px}h1{font-size:28px}h2{font-size:19px}small,label,summary{color:#476674;font-size:14px}
+button,.btn,input,select,textarea{font:inherit;border:1px solid #cbd9de;border-radius:9px;padding:8px 12px;color:inherit;background:white}
+button,.btn,summary{cursor:pointer;font-weight:600}button:hover,.btn:hover,button.selected{border-color:#087365;background:#e8f9f4}button.primary{background:#096b60;color:white}
+input,select,textarea{width:100%;display:block;margin:4px 0 10px}textarea{resize:vertical}
+article,aside,details{background:white;padding:20px;border-radius:16px;border:1px solid #dce6e9;margin-bottom:16px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.layout{display:grid;grid-template-columns:310px 1fr;gap:20px;align-items:start}
+#queue button{width:100%;text-align:left;display:block;margin:10px 0;overflow-wrap:anywhere}strong{color:#0b7468;font-size:21px}
+.callout{background:#e4f5ef;border-left:4px solid #098375;padding:14px;margin:14px 0;border-radius:6px;white-space:pre-line;overflow-wrap:anywhere}
+#out{background:#153849;color:#dcfbf3;padding:18px;border-radius:12px;margin:12px 0}#out b{color:#73ebcd}
+summary{font-size:16px}details[open] summary{margin-bottom:12px}#msg{color:#07665b;min-height:24px}#history{white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:780px){.layout,.grid{display:block}main,.wrap{padding:12px}article,aside,details{padding:14px}h1{font-size:22px}}
+</style>
+<link rel="stylesheet" href="board.css">
+<body>
+<header><div class="wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="10" fill="#5546ec"/><path d="M8 22L16 8L21 16M13 26L22 11L27 21L24 26Z" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg><div>Enterprise AI <small>Transformation Platform　2.0</small></div></div>
+<nav><a href="index.html" class="active">專案總覽</a><a href="factory.html">試產與上版 ↗</a></nav>
+<div class="tools"><small class="local">●　瀏覽器儲存</small><button id="report">週會報表</button><button id="undo">還原前次</button><button id="backup">匯出備份</button><label class="btn">匯入<input type="file" id="restore" hidden style="display:none" accept=".json"></label></div>
+</div></header>
+<main>
+<section class="hero"><div><small>PROJECT STUDIO　 /　 02</small><h2>從一個現場問題開始</h2><p>描述困難，取得調查建議、替代方案與下一步。</p></div><div class="entry"><input id="idea" maxlength="1500" placeholder="例如　手機通話有雜音，只有三筆客訴" aria-label="輸入問題"><button id="start">分析需求 →</button></div></section>
+<div class="row heading"><div><small id="today"></small><h1>專案總覽</h1></div>
+<button class="primary" id="new">＋　新增需求</button></div>
+<div id="msg" role="status"></div>
+<section class="cards" id="metrics" aria-label="全體未結案專案指標"></section>
+<section class="split">
+<article><div class="row"><h2>優先跟進</h2><button id="urgent">查看待辦 ↓</button></div><div id="tasks"></div></article>
+<article><div class="row"><h2>投資組合</h2><small>首年預估 · NT$</small></div><div id="finance"></div></article>
+</section>
+<article id="projects"><div class="row"><h2>專案清單 <small id="count"></small></h2>
+<div class="filters"><input type="search" placeholder="專案、負責人、SOP" aria-label="專案、負責人、SOP" id="search">
+<select id="view" aria-label="篩選"><option value="">全部狀態</option><option value="open">未結案</option><option value="todo">七日內及待補</option><option value="late">已逾期</option><option value="missing">ROI 待估</option><option>立項前調查</option><option>方案評選</option><option>試點中</option><option>待驗收</option><option>追蹤中</option><option>暫停</option><option>結案</option></select>
+<select id="sort" aria-label="排序"><option value="when">追蹤日優先</option><option value="roi">ROI 高至低</option><option value="score">評分高至低</option></select></div></div>
+<div class="line labels"><span>專案 ／ 負責人</span><span>階段與完成度</span><span>預估 ROI</span><span>下一步</span><span>追蹤日</span><span></span></div>
+<div id="list"></div>
+</article>
+<footer>v2.0.1　·　初始資料為展示案例。進度由負責人填寫。指標涵蓋所有未結案項目含暫停，篩選只影響清單。資料僅存於此瀏覽器。</footer>
+<dialog id="drawer"><div class="row cap"><b id="caption"></b><button id="close">取消 ✕</button></div>
+<div class="steps" id="steps"><button type="button">需求</button><button type="button">投資</button><button type="button">方案</button><button type="button">資料</button><button type="button">上版</button><button type="button">模型</button><button type="button">知識</button><button type="button">歷程</button></div>
+<form id="edit">
+<article><div class="row"><h2>01　問題與責任人</h2><small id="stamp"></small></div>
+<label>需求名稱<input name="title" required maxlength="70"></label>
+<label>誰在什麼情況遇到什麼困難？<textarea name="problem" rows="2" required maxlength="1500"></textarea></label>
+<div class="grid"><label>負責人<input name="owner" required></label><label>專案階段<select name="stage"><option>立項前調查</option><option>方案評選</option><option>試點中</option><option>待驗收</option><option>追蹤中</option><option>結案</option><option>暫停</option></select></label></div>
+<div class="grid"><label>完成度 %（可留空）<input name="progress" type="number" min="0" max="100"></label><label>目前風險或卡點<input name="risk" maxlength="150"></label></div>
+<div id="guide" class="callout"></div><button id="plan" type="button">產生流程與調查計畫</button>
+<label>流程現況 → 改善方式與驗收條件<textarea name="flow"></textarea></label>
+<div class="grid"><label>下一個動作<input name="next"></label><label>下次追蹤<input type="date" name="date"></label></div>
+</article>
+<details><summary>02　投資試算與第二次檢查</summary>
+<small>金額為新台幣。可轉用工時按比例折算，其他效益請排除重複計算。</small>
+<div class="grid" id="numbers"></div><div id="out" aria-live="polite"></div>
+<small>首年 ROI 30%・影響 25%・開發易度 15%・急迫 15%・資料 10%・證據 5%。人日只影響易度，人工費另列入建置費。</small>
+</details>
+<details><summary>03　比較解法與模型（選用）</summary>
+<p>先查內部 SOP 和既有工具，再以非機密關鍵字手動查找公開來源。</p>
+<a href="https://github.com/search?type=repositories&q=audio+denoising" target="_blank" rel="noreferrer">GitHub 音訊研究</a>　<a href="https://github.com/promptfoo/promptfoo" target="_blank" rel="noreferrer">模型評測工具</a>
+<div class="callout" id="choices"></div><label>決議<select name="decision"><option>待評估</option><option>流程改善</option><option>既有工具</option><option>規則 Agent</option><option>AI 模型試點</option><option>停止投入</option></select></label>
+<label>候選方案、來源、限制與決定<textarea name="options"></textarea></label>
+<div class="grid" id="compare"></div><p id="delta"></p>
+<label>地端 Ollama 模型名稱（須先安裝，見 README）<input id="model" placeholder="請填本機已有的模型名稱"></label>
+<button id="ask" type="button">送出問題給本機模型</button>
+<div id="ai" class="callout">僅 Python 本機版可用。只傳送問題描述到本機服務，請使用離線模型及模擬資料。建議需人工覆核。</div>
+</details>
+<details id="dataTab"><summary>04　資料整合與缺口檢查</summary>
+<p>依工單和批次對帳，先從 MES、SAP、BW 匯出資料。只接受下方簡化格式，請先統一單位與截點。</p>
+<button type="button" id="example">載入示範資料</button>
+<label>上傳 CSV<input type="file" id="upload" accept=".csv,text/csv"></label>
+<label>批次明細<textarea name="inventory" rows="5" placeholder="工單,批次,帳面,保留,待驗,報表"></textarea></label>
+<small>保留與待驗須互斥，報表只供核對，不能相加。相同批次重複或缺欄時停止計算。</small>
+<div id="reconcile" class="callout"></div>
+</details>
+<details id="buildTab"><summary>05　雙腦 Agent 與本機上版</summary>
+<p>選擇規則範本，修改參數後執行驗收。這裡只會啟用本機規則，不會改動機台或發出通知。</p>
+<div class="grid"><label>可用範本<select name="template"><option value="material">備料預警</option><option value="yield">良率監控</option><option value="schedule">里程碑</option></select></label>
+<label>驗收人<input name="reviewer" placeholder="填寫 UAT 確認人"></label></div>
+<div class="actions"><button type="button" id="generate">建立範本參數</button><button type="button" id="applyData">引用可用量</button></div>
+<label>規則輸入 · JSON<textarea rows="5" name="config"></textarea></label>
+<small>時間以午夜後分鐘表示，start 為開線，eta 為到廠，iqc 為檢驗時長。示範參數可直接修改。</small>
+<div class="actions"><button type="button" id="trial">A 建立 · B 驗收</button><button type="button" id="promote">確認 UAT 並啟用</button><button type="button" id="rollback">回復上一版</button></div>
+<div class="callout" id="check"></div>
+<button type="button" id="runLive">執行啟用版本</button><div id="live"></div>
+</details>
+<details id="modelTab"><summary>06　模型實驗與成本調度</summary>
+<p>同題比較兩個本機 Ollama 模型，判斷是否須追蹤。請在 Python 版使用已下載的本機模型。每行一筆，前綴 1 代表需追蹤、0 代表正常。</p>
+<div class="grid"><label>基準模型 A<input name="baseModel"></label><label>候選模型 B<input name="cheapModel"></label>
+<label>A 每次估計成本 NT$<input name="priceA" type="number" min="0" step="any"></label><label>B 每次估計成本 NT$<input name="priceB" type="number" min="0" step="any"></label></div>
+<button type="button" id="sampleTests">帶入四題示範</button>
+<label>測試集（最多 30 題）<textarea rows="5" name="cases"></textarea></label>
+<button type="button" id="race">開始本機比較</button> <button type="button" id="route">Auto 判讀本案問題</button>
+<div class="callout" id="winner"></div>
+<small>至少 10 題且兩類各 5 題，零漏報、正確率至少 90%、候選不低於基準且每合格件省 30% 才可切換。只限試點，不能證明正式上線品質。輸入會傳給本機 Ollama。</small>
+</details>
+<details id="learnTab"><summary>07　實際效益與知識庫</summary>
+<div class="grid"><label>累計實際效益 NT$<input name="actual" type="number" min="0" step="any"></label><label>同期實際成本 NT$<input name="spent" type="number" min="0" step="any"></label></div>
+<div id="real" class="callout"></div>
+<h2>A/B 試點比較</h2>
+<small>輸入各組案件數、驗收合格數、總費用。請使用同期間且條件可比的分組。</small>
+<div class="grid"><label>A 案件數<input type="number" min="0" step="1" name="sizeA"></label><label>B 案件數<input type="number" min="0" step="1" name="sizeB"></label><label>A 合格件<input type="number" min="0" step="1" name="passA"></label><label>B 合格件<input type="number" min="0" step="1" name="passB"></label><label>A 總費用 NT$<input type="number" min="0" step="any" name="feeA"></label><label>B 總費用 NT$<input type="number" min="0" step="any" name="feeB"></label></div>
+<div id="ab" class="callout"></div>
+<label>期間、證據與可複用 SOP<textarea name="sop" rows="4"></textarea></label>
+<button type="button" id="summary">產出專案紀錄 Markdown</button>
+</details>
+<details><summary>08　追蹤與異動紀錄</summary><label>本次更新、實測效益或退回原因<textarea name="note"></textarea></label><div id="history"></div></details>
+<article class="row save"><span id="state">尚未修改</span><button class="primary">儲存需求與進度</button></article>
+</form></dialog></main>
+<script src="score.js"></script><script src="board.js"></script><script src="engine.js"></script><script src="reviewer.js"></script><script src="studio.js"></script><script src="portal.js"></script></body></html>
