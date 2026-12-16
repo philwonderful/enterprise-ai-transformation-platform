@@ -11,4 +11,4 @@ board=inline('index.html').replace('href="factory.html"','href="#" onclick="docu
 doc='<dialog id="sim" style="width:100%;padding:0"><iframe title="試產與上版" style="display:block;width:100%;height:100%;border:0" srcdoc="'+html.escape(factory,quote=True)+'"></iframe></dialog>'
 out=board.replace('</body>',doc+'</body>')
 assert 'script src=' not in out and 'board.css' not in out
-(root/'Enterprise-AI-v2.0.1.html').write_text(out,encoding='utf8')
+(root/'Enterprise-AI-v2.0.2.html').write_text(out,encoding='utf8')

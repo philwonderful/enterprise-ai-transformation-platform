@@ -20,3 +20,22 @@ Python 服務僅監聽 127.0.0.1，GET /api/runs 讀最近 30 筆，POST /api/ru
 - 空間不足時立即匯出備份，避免重新整理造成遺失。試用版不含遠端備援。
 - 規則無法啟用時，檢查資料扣減、時間單位、UAT 姓名與驗收狀態。變更參數後一律重跑。
 - 若瀏覽器不接受直接開檔的儲存方式，改用 Python 本機服務搭配固定連接埠。
+
+## GitHub 初次上傳
+
+若下載的是程式壓縮檔，可在解壓的 enterprise-ai 目錄執行下列指令。只對新建空白專案使用。若已有儲存庫，改用該儲存庫既有分支與 PR 流程。公開前先核對 git status 及帳號，不需要把私人資料或模型檔加入版本控制。
+
+    gh auth login --web --git-protocol https --scopes workflow
+    git init -b main
+    git add .github .gitignore *.md *.py Start.bat Start.command docs tests web
+    git status
+    git commit -m "Publish Enterprise AI 2.0.2"
+    gh repo create enterprise-ai-transformation-platform --public --source=. --remote=origin --push
+    git tag v2.0.2
+    git push origin v2.0.2
+
+若要建立 Release，請先執行 python3 publish.py。以下命令使用實際 HTML 而非網站伺服器用的 .bin 檔。
+
+    gh release create v2.0.2 Enterprise-AI-v2.0.2.html public/Enterprise-AI-Project-v2.0.2.zip public/Enterprise-AI-Docs-v2.0.2.zip public/SHA256SUMS.txt --verify-tag --title "Enterprise AI v2.0.2" --notes-file CHANGELOG.md
+
+若瀏覽器把單檔下載命名為 .html.bin，請先改回 .html 再開啟及比對。公開頁只分發檔案，不會取得你的 GitHub 權限。

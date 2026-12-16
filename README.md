@@ -1,6 +1,6 @@
 # Enterprise AI Transformation Platform
 
-**企業 AI 轉型平台 · v2.0.1 公開試用版**  
+**企業 AI 轉型平台 · v2.0.2 公開試用版**  
 用手機製造案例評估需求、比較投資、試跑預警規則、追蹤實際成效。繁體中文介面，支援瀏覽器單機使用。
 
 [線上工作台](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/) · [下載與教學](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/guide.html) · [完整使用手冊](docs/USER-GUIDE.md) · [測試與發布](docs/OPERATIONS.md)
@@ -35,3 +35,10 @@
 [版本紀錄](CHANGELOG.md) · [資料處理與回報](SECURITY.md) · [參與方式](CONTRIBUTING.md) · [雙腦與上版設計](docs/Lifecycle.md)
 
 本專案提供公開試用及下載。尚未指定開源授權，請勿假設另有再散布或商業授權。
+
+## 文件索引
+
+- [產品需求書 PDF](docs/PRD-v0.5.pdf) 與 [可編輯 Word](docs/PRD-v0.5.docx) 描述產品目標和示範假設，文件版號獨立於軟體版號。
+- [技術架構、CSV 格式、API 與驗收](docs/ARCHITECTURE.md)
+- [三分鐘展示](docs/DEMO.md) 和 [開發構想](docs/Development-Prompt.md)
+- [公開文件與下載中心](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/guide.html)

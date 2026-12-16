@@ -5,9 +5,9 @@ root=Path(__file__).resolve().parent
 dest=root/'public'
 dest.mkdir(exist_ok=True)
 subprocess.run([sys.executable,str(root/'build_offline.py')],check=True)
-names=['Enterprise-AI-v2.0.1.html','Enterprise-AI-Project-v2.0.1.zip']
+names=['Enterprise-AI-v2.0.2.html','Enterprise-AI-Project-v2.0.2.zip']
 shutil.copy(root/names[0],dest)
-files=['README.md','Start.bat','Start.command','server.py','build_offline.py','verify.py','publish.py','.gitignore','.github/workflows/check.yml','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','docs/Lifecycle.md','docs/inventory.csv','docs/OPERATIONS.md','docs/USER-GUIDE.md',names[0]]
+files=['README.md','Start.bat','Start.command','server.py','build_offline.py','verify.py','publish.py','.gitignore','.github/workflows/check.yml','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','docs/Lifecycle.md','docs/inventory.csv','docs/OPERATIONS.md','docs/USER-GUIDE.md','docs/ARCHITECTURE.md','docs/DEMO.md','docs/Development-Prompt.md','docs/PRD-v0.5.pdf','docs/PRD-v0.5.docx',names[0]]
 for pattern in ['web/*.html','web/*.css','web/*.js','tests/*.js']:
     files.extend(str(x.relative_to(root).as_posix()) for x in sorted(root.glob(pattern)))
 with zipfile.ZipFile(dest/names[1],'w',zipfile.ZIP_DEFLATED) as z:
@@ -24,8 +24,47 @@ for n in ['guide.html','index.html']:
     else:
         s=s.replace('<!--downloads-->',' '.join('<a class="cta" href="'+x+'" download>'+label+' ↓</a>' for x,label in zip(names,['單檔 HTML','完整 ZIP']))+'<p><a style="color:white" href="SHA256SUMS.txt">SHA-256 校驗碼</a></p>')
     f.write_text(s,encoding='utf8')
-(dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((dest/x).read_bytes()).hexdigest()+'  '+x+'\n' for x in names),encoding='utf8')
 # Serve raw download bytes without the host's HTML page transformations.
 (dest/names[0]).replace(dest/(names[0]+'.bin'))
 page=dest/'guide.html'
 page.write_text(page.read_text(encoding='utf8').replace('href="'+names[0]+'" download','href="'+names[0]+'.bin" download="'+names[0]+'"'),encoding='utf8')
+from html import escape
+import re
+def manual(text):
+    # Minimal renderer for the project's fixed Markdown subset.
+    out=[]
+    for raw in text.splitlines():
+        line=escape(raw)
+        line=re.sub(r'\[([^\]]+)\]\(([a-zA-Z0-9./:_#?=&-]+)\)',lambda m:'<a href="'+(m[2] if m[2].startswith('https://') else ('manual-'+Path(m[2]).stem.lower()+'.html' if m[2].endswith('.md') else Path(m[2]).name))+'">'+m[1]+'</a>',line)
+        line=re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',line)
+        line=re.sub(r'`([^`]+)`',r'<code>\1</code>',line)
+        if line.startswith('#'):
+            out.append('<h2>'+line.lstrip('# ')+'</h2>')
+        elif line.startswith('    '):
+            out.append('<pre>'+line.strip()+'</pre>')
+        elif line.startswith('|'):
+            if not re.fullmatch(r'[| :\-]+',line):
+                out.append('<div class="table">'+' '.join('<span>'+field.strip()+'</span>' for field in line.strip('|').split('|'))+'</div>')
+        elif line.strip():
+            out.append('<p>'+line+'</p>')
+    return ''.join(out)
+
+names.append('Enterprise-AI-Docs-v2.0.2.zip')
+documents=[n for n in files if n.startswith('docs/') or n.endswith('.md')]
+with zipfile.ZipFile(dest/names[-1],'w',zipfile.ZIP_DEFLATED) as z:
+    for name in documents:z.write(root/name,'enterprise-ai/'+name)
+links=[]
+titles={'USER-GUIDE':'操作與安裝','ARCHITECTURE':'架構與資料','DEMO':'三分鐘示範','OPERATIONS':'建置與發布','Lifecycle':'上版流程','SECURITY':'資料保護','CHANGELOG':'更新紀錄','CONTRIBUTING':'參與開發','Development-Prompt':'設計構想','README':'專案概覽'}
+for name in documents:
+    f=root/name
+    if f.suffix=='.md':
+        title=titles[f.stem]
+        target='manual-'+f.stem.lower()+'.html'
+        content=manual(f.read_text(encoding='utf8'))
+        (dest/target).write_text('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>body{max-width:860px;margin:auto;padding:24px;font:16px/1.8 system-ui;color:#202742}body{overflow-wrap:anywhere}pre{white-space:pre-wrap;margin:0;padding:8px 12px;background:#edf1fa}h2{font-size:21px;margin:28px 0 6px}.table{display:flex;border-bottom:1px solid #dee3ec}.table span{flex:1;padding:8px;min-width:0}.table span:first-child{font-weight:bold;color:#4134a5}a{color:#4438bb}</style><a href="guide.html">← 教學與下載</a><h1>'+title+'</h1>'+content+'</html>',encoding='utf8')
+        links.append('<a href="'+target+'">'+title+'</a>')
+    else:
+        shutil.copy(f,dest)
+toc='<article><h2>文件中心</h2><p><a download href="'+names[-1]+'">全部文件 ZIP ↓</a>　<a href="PRD-v0.5.pdf">18 頁 PRD</a>　<a download href="PRD-v0.5.docx">Word 版</a>　<a download href="inventory.csv">CSV 範例</a></p><p>'+'　 ·　'.join(links)+'</p><small>產品規劃含未上線功能。請以本版使用手冊為準。</small></article>'
+page.write_text(page.read_text(encoding='utf8').replace('</header>','</header>'+toc),encoding='utf8')
+(dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((root/x if x==names[0] else dest/x).read_bytes()).hexdigest()+'  '+x+'\n' for x in names),encoding='utf8')
