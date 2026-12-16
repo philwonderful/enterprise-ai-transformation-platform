@@ -25,3 +25,7 @@ for n in ['guide.html','index.html']:
         s=s.replace('<!--downloads-->',' '.join('<a class="cta" href="'+x+'" download>'+label+' ↓</a>' for x,label in zip(names,['單檔 HTML','完整 ZIP']))+'<p><a style="color:white" href="SHA256SUMS.txt">SHA-256 校驗碼</a></p>')
     f.write_text(s,encoding='utf8')
 (dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((dest/x).read_bytes()).hexdigest()+'  '+x+'\n' for x in names),encoding='utf8')
+# Serve raw download bytes without the host's HTML page transformations.
+(dest/names[0]).replace(dest/(names[0]+'.bin'))
+page=dest/'guide.html'
+page.write_text(page.read_text(encoding='utf8').replace('href="'+names[0]+'" download','href="'+names[0]+'.bin" download="'+names[0]+'"'),encoding='utf8')
