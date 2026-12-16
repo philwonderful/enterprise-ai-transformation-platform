@@ -4,6 +4,8 @@
 用手機製造案例評估需求、比較投資、試跑預警規則、追蹤實際成效。繁體中文介面，支援瀏覽器單機使用。
 製造業練習請先閱讀 [角色手冊](docs/Factory-Guide.pdf)，再開啟 Factory-Lab.html。可下載 [需求試算表](docs/Factory-Requests.xlsx)。練習版使用獨立的瀏覽器儲存空間。
 
+**v3.0 發展藍圖（規劃中）**　[閱讀 PDF](docs/Enterprise-AI-v3.0-Roadmap.pdf) · [下載 Word 與每週追蹤表](docs/Enterprise-AI-v3.0-Roadmap.docx)
+
 [線上工作台](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/) · [下載與教學](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/guide.html) · [完整使用手冊](docs/USER-GUIDE.md) · [測試與發布](docs/OPERATIONS.md)
 
 | 模式 | 如何開始 | 適合用途 |
