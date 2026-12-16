@@ -24,7 +24,7 @@ summary{font-size:16px}details[open] summary{margin-bottom:12px}#msg{color:#0766
 <div class="tools"><small class="local">●　瀏覽器儲存</small><button id="report">週會報表</button><button id="undo">還原前次</button><button id="backup">匯出備份</button><label class="btn">匯入<input type="file" id="restore" hidden style="display:none" accept=".json"></label></div>
 </div></header>
 <main>
-<section class="hero"><div><small>PROJECT STUDIO　 /　 02</small><h2>從一個現場問題開始</h2><p>描述困難，取得調查建議、替代方案與下一步。</p></div><div class="entry"><input id="idea" maxlength="1500" placeholder="例如　手機通話有雜音，只有三筆客訴" aria-label="輸入問題"><button id="start">分析需求 →</button></div></section>
+<section class="hero"><div><small>PROJECT STUDIO　 /　 02</small><h2>從一個現場問題開始</h2><p>按下分析會套用內建規則。專案儲存在此瀏覽器，不會同步給其他人。AI 模型需另啟動地端版。</p></div><div class="entry"><input id="idea" maxlength="1500" placeholder="例如　手機通話有雜音，只有三筆客訴" aria-label="輸入問題"><button id="start">分析需求 →</button></div></section>
 <div class="row heading"><div><small id="today"></small><h1>專案總覽</h1></div>
 <button class="primary" id="new">＋　新增需求</button></div>
 <div id="msg" role="status"></div>
@@ -40,7 +40,7 @@ summary{font-size:16px}details[open] summary{margin-bottom:12px}#msg{color:#0766
 <div class="line labels"><span>專案 ／ 負責人</span><span>階段與完成度</span><span>預估 ROI</span><span>下一步</span><span>追蹤日</span><span></span></div>
 <div id="list"></div>
 </article>
-<footer>v2.0.2　·　初始資料為展示案例。進度由負責人填寫。指標涵蓋所有未結案項目含暫停，篩選只影響清單。資料僅存於此瀏覽器。</footer>
+<footer>v2.0.3　·　初始資料為展示案例。進度由負責人填寫。指標涵蓋所有未結案項目含暫停，篩選只影響清單。資料僅存於此瀏覽器。</footer>
 <dialog id="drawer"><div class="row cap"><b id="caption"></b><button id="close">取消 ✕</button></div>
 <div class="steps" id="steps"><button type="button">需求</button><button type="button">投資</button><button type="button">方案</button><button type="button">資料</button><button type="button">上版</button><button type="button">模型</button><button type="button">知識</button><button type="button">歷程</button></div>
 <form id="edit">

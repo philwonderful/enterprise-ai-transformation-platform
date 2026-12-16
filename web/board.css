@@ -72,3 +72,10 @@ dialog{padding:0 8px}.task{gap:7px}h1{font-size:25px}.heading small{font-size:11
 @media(max-width:560px){.tools{display:grid;grid-template-columns:repeat(4,1fr)}.tools button,.tools .btn{padding:6px 2px}#drawer .steps{position:static}.entry button{padding-inline:8px}}
 .notice{font-size:13px;color:#515b78}.notice a{color:#483ab5}button:disabled{opacity:.65;cursor:not-allowed}
 @media(max-width:650px){header nav{width:100%;justify-content:space-between;flex-wrap:wrap}}
+
+/* Keep the entry legible inside the dark banner, including Safari autofill. */
+.hero .entry #idea{color:#14233c;background:#fff;-webkit-text-fill-color:#14233c;caret-color:#4338ca;color-scheme:light}
+.hero .entry #idea::placeholder{color:#58657b;-webkit-text-fill-color:#58657b;opacity:1}
+.hero .entry #idea::selection{background:#c7d7ff;color:#14233c}
+.hero .entry #idea:focus-visible{outline:2px solid #5545de;outline-offset:-2px}
+@media(forced-colors:active){.hero .entry #idea,.hero .entry #idea::placeholder{-webkit-text-fill-color:currentColor;caret-color:auto}}

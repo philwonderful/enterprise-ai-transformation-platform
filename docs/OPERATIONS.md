@@ -29,13 +29,13 @@ Python 服務僅監聽 127.0.0.1，GET /api/runs 讀最近 30 筆，POST /api/ru
     git init -b main
     git add .github .gitignore *.md *.py Start.bat Start.command docs tests web
     git status
-    git commit -m "Publish Enterprise AI 2.0.2"
+    git commit -m "Publish Enterprise AI 2.0.3"
     gh repo create enterprise-ai-transformation-platform --public --source=. --remote=origin --push
-    git tag v2.0.2
-    git push origin v2.0.2
+    git tag v2.0.3
+    git push origin v2.0.3
 
 若要建立 Release，請先執行 python3 publish.py。以下命令使用實際 HTML 而非網站伺服器用的 .bin 檔。
 
-    gh release create v2.0.2 Enterprise-AI-v2.0.2.html public/Enterprise-AI-Project-v2.0.2.zip public/Enterprise-AI-Docs-v2.0.2.zip public/SHA256SUMS.txt --verify-tag --title "Enterprise AI v2.0.2" --notes-file CHANGELOG.md
+    gh release create v2.0.3 Enterprise-AI-v2.0.3.html public/Enterprise-AI-Project-v2.0.3.zip public/Enterprise-AI-Docs-v2.0.3.zip public/SHA256SUMS.txt --verify-tag --title "Enterprise AI v2.0.3" --notes-file CHANGELOG.md
 
 若瀏覽器把單檔下載命名為 .html.bin，請先改回 .html 再開啟及比對。公開頁只分發檔案，不會取得你的 GitHub 權限。

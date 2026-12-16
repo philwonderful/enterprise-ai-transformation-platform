@@ -5,9 +5,14 @@ root=Path(__file__).resolve().parent
 dest=root/'public'
 dest.mkdir(exist_ok=True)
 subprocess.run([sys.executable,str(root/'build_offline.py')],check=True)
-names=['Enterprise-AI-v2.0.2.html','Enterprise-AI-Project-v2.0.2.zip']
+names=['Enterprise-AI-v2.0.3.html','Enterprise-AI-Project-v2.0.3.zip']
 shutil.copy(root/names[0],dest)
 files=['README.md','Start.bat','Start.command','server.py','build_offline.py','verify.py','publish.py','.gitignore','.github/workflows/check.yml','CHANGELOG.md','SECURITY.md','CONTRIBUTING.md','docs/Lifecycle.md','docs/inventory.csv','docs/OPERATIONS.md','docs/USER-GUIDE.md','docs/ARCHITECTURE.md','docs/DEMO.md','docs/Development-Prompt.md','docs/PRD-v0.5.pdf','docs/PRD-v0.5.docx',names[0]]
+training=['docs/Factory-Guide.pdf','docs/Factory-Guide.docx','docs/Factory-Cases.json','docs/Factory-Requests.xlsx','docs/inventory.csv','Factory-Lab.html']
+files.extend(n for n in training if n not in files)
+shutil.copy(root/'Factory-Lab.html',dest)
+with zipfile.ZipFile(dest/'Factory-Toolkit.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for n in training:z.write(root/n,Path(n).name)
 for pattern in ['web/*.html','web/*.css','web/*.js','tests/*.js']:
     files.extend(str(x.relative_to(root).as_posix()) for x in sorted(root.glob(pattern)))
 with zipfile.ZipFile(dest/names[1],'w',zipfile.ZIP_DEFLATED) as z:
@@ -49,7 +54,7 @@ def manual(text):
             out.append('<p>'+line+'</p>')
     return ''.join(out)
 
-names.append('Enterprise-AI-Docs-v2.0.2.zip')
+names.append('Enterprise-AI-Docs-v2.0.3.zip')
 documents=[n for n in files if n.startswith('docs/') or n.endswith('.md')]
 with zipfile.ZipFile(dest/names[-1],'w',zipfile.ZIP_DEFLATED) as z:
     for name in documents:z.write(root/name,'enterprise-ai/'+name)
@@ -66,5 +71,6 @@ for name in documents:
     else:
         shutil.copy(f,dest)
 toc='<article><h2>文件中心</h2><p><a download href="'+names[-1]+'">全部文件 ZIP ↓</a>　<a href="PRD-v0.5.pdf">18 頁 PRD</a>　<a download href="PRD-v0.5.docx">Word 版</a>　<a download href="inventory.csv">CSV 範例</a></p><p>'+'　 ·　'.join(links)+'</p><small>產品規劃含未上線功能。請以本版使用手冊為準。</small></article>'
-page.write_text(page.read_text(encoding='utf8').replace('</header>','</header>'+toc),encoding='utf8')
+training_section='<article><h2>手機工廠實作班</h2><p>從 F01 試產備料開始，換角色驗收良率和交期。12 筆模擬需求與原工作台分開儲存。</p><p><a href="Factory-Lab.html">開啟製造業實作班</a>　<a href="Factory-Guide.pdf">角色操作手冊</a>　<a download href="Factory-Requests.xlsx">需求 Excel ↓</a>　<a download href="Factory-Toolkit.zip">離線練習包 ↓</a></p></article>'
+page.write_text(page.read_text(encoding='utf8').replace('</header>','</header>'+training_section+toc),encoding='utf8')
 (dest/'SHA256SUMS.txt').write_text(''.join(hashlib.sha256((root/x if x==names[0] else dest/x).read_bytes()).hexdigest()+'  '+x+'\n' for x in names),encoding='utf8')

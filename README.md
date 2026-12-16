@@ -1,7 +1,8 @@
 # Enterprise AI Transformation Platform
 
-**企業 AI 轉型平台 · v2.0.2 公開試用版**  
+**企業 AI 轉型平台 · v2.0.3 公開試用版**  
 用手機製造案例評估需求、比較投資、試跑預警規則、追蹤實際成效。繁體中文介面，支援瀏覽器單機使用。
+製造業練習請先閱讀 [角色手冊](docs/Factory-Guide.pdf)，再開啟 Factory-Lab.html。可下載 [需求試算表](docs/Factory-Requests.xlsx)。練習版使用獨立的瀏覽器儲存空間。
 
 [線上工作台](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/) · [下載與教學](https://enterprise-ai-studio-tw.team-9505.chatgpt.site/guide.html) · [完整使用手冊](docs/USER-GUIDE.md) · [測試與發布](docs/OPERATIONS.md)
 

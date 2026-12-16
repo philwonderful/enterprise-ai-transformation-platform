@@ -17,3 +17,5 @@ TwinPilot.html
 Enterprise-AI-v*.html
 !docs/inventory.csv
 /public/
+/Factory-Lab.html
+!docs/Factory-Requests.xlsx
